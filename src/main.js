@@ -37,7 +37,7 @@ function nilaiDanTampilkan(input, info, { simpan = true, gulir = true } = {}) {
     simpanInputTerakhir({ ...input, waktu: info.waktu, sumber: info.sumber });
     const { ok } = tambahRiwayat(hasil, info);
     if (!ok) setStatus("Riwayat tidak bisa disimpan (penyimpanan browser diblokir).", "error");
-    perbaruiRiwayat();
+    renderHistory($("#riwayat"), ambilRiwayat());
   }
   if (gulir) $("#hasil-bagian").scrollIntoView({ behavior: "smooth", block: "start" });
   return hasil;
@@ -109,27 +109,11 @@ form.addEventListener("submit", (e) => {
 $("#btn-hapus").addEventListener("click", () => {
   if (!confirm("Hapus semua riwayat solve?")) return;
   hapusRiwayat();
-  perbaruiRiwayat();
+  renderHistory($("#riwayat"), ambilRiwayat());
 });
-
-let urutanRiwayat = { kolom: "waktuISO", arah: "descending" };
-
-function perbaruiRiwayat() {
-  renderHistory($("#riwayat"), ambilRiwayat(), urutanRiwayat);
-}
 
 // Tombol "Lihat": tampilkan ulang hasil dari data riwayat (tidak disimpan ulang)
 $("#riwayat").addEventListener("click", (e) => {
-  const kolom = e.target.closest("[data-urut]")?.dataset.urut;
-  if (kolom) {
-    const arah = kolom === urutanRiwayat.kolom && urutanRiwayat.arah === "ascending"
-      ? "descending"
-      : "ascending";
-    urutanRiwayat = { kolom, arah };
-    perbaruiRiwayat();
-    $("#riwayat").querySelector(`[data-urut="${kolom}"]`).focus();
-    return;
-  }
   const id = e.target.closest("[data-lihat]")?.dataset.lihat;
   const it = ambilRiwayat().find((x) => x.id === id);
   if (!it) return;
@@ -426,7 +410,7 @@ btn.selesai.addEventListener("click", () => {
 });
 
 // Tampilan awal
-perbaruiRiwayat();
+renderHistory($("#riwayat"), ambilRiwayat());
 
 // Ekspor untuk debugging di console (opsional)
 window.cubingCoach = { infer, hitungStatistik, cube, tracker };

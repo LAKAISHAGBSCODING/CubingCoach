@@ -11,7 +11,7 @@ export function renderResult(wadah, hasil, { sumber, waktu } = {}) {
   wadah.innerHTML = `
     <div class="hasil-atas">
       <div class="skor" style="--c:${warna}">
-        <span class="skor-angka">${hasil.skor.toFixed(2)}</span>
+        <span class="skor-angka">${hasil.skor.toFixed(1)}</span>
         <span class="skor-dari">/ 100</span>
       </div>
       <div class="hasil-kat">

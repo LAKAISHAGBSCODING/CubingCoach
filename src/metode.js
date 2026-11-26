@@ -1,12 +1,10 @@
 // Titik masuk halaman Cara Kerja (metode.html) — penjelasan teori.
 // Simulasi interaktif ada di halaman terpisah: perhitungan.html.
 import "./style.css";
-import { CONTOH_MANUAL } from "./content/pakar.js";
 import { VARIABEL_INPUT, VARIABEL_OUTPUT, RULES, LANGKAH_CENTROID, AMBANG_REKOMENDASI } from "./fuzzy/config.js";
 import {
   renderDemoCrisp,
   renderTimeline,
-  renderPakar,
   renderVariabel,
   gambarVariabel,
   renderRule,
@@ -30,13 +28,6 @@ $('[data-stat="rule"]').textContent = RULES.length;
 $('[data-stat="sampel"]').textContent = Math.round((zMax - zMin) / LANGKAH_CENTROID) + 1;
 
 renderDemoCrisp($("#demo-crisp"));
-renderPakar({
-  profil: $("#profil-pakar"),
-  jawaban: $("#jawaban-pakar"),
-  batas: $("#batas-pakar"),
-  pandangan: $("#pandangan-pakar"),
-});
-$("#buka-contoh-manual").href = `perhitungan.html?${new URLSearchParams(CONTOH_MANUAL)}`;
 renderTimeline($("#timeline-contoh"), $("#rumus-statistik"));
 renderVariabel($("#daftar-variabel"));
 renderRule($("#tabel-poin"), $("#matriks-rule"));

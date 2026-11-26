@@ -26,9 +26,11 @@
     <main class="wadah wadah-baca">
       <!-- HERO -->
       <section class="kartu hero">
-        <h1>Cara Kerja</h1>
+        <p class="eyebrow">Cara Kerja</p>
+        <h1>Bagaimana CubingCoach menilai solve kamu</h1>
         <p class="lead">
-          CubingCoach memakai <b>logika fuzzy metode Mamdani</b> untuk mengolah TPS, jumlah gerakan, dan rasio jeda menjadi skor latihan.
+          Setiap solve diubah menjadi tiga angka, lalu dinilai seperti seorang pelatih menilai muridnya: tidak hitam-putih,
+          tetapi dengan derajat. Mesin penilainya adalah <b>logika fuzzy metode Mamdani</b> yang ditulis sendiri tanpa library.
         </p>
         <dl class="stat-hero">
           <div><dt>Variabel input</dt><dd data-stat="input">3</dd></div>
@@ -44,6 +46,7 @@
 
       <!-- 1. RINGKASAN -->
       <section id="ringkasan" class="kartu bagian">
+        <p class="eyebrow">Bagian 1</p>
         <h2>Ringkasan Sistem</h2>
         <p>
           CubingCoach menilai performa satu kali solve rubik 3x3 menggunakan logika fuzzy metode Mamdani. Sistem menerima
@@ -76,14 +79,14 @@
 
       <!-- 2. ALASAN -->
       <section id="alasan" class="kartu bagian">
+        <p class="eyebrow">Bagian 2</p>
         <h2>Mengapa Logika Fuzzy</h2>
         <p>
           Penilaian seperti "cepat", "efisien", atau "sering berhenti" tidak punya batas yang tegas. Dua solver dengan TPS
-          6,9 dan 7,1 praktis sama cepatnya, tetapi logika biasa (crisp) dengan satu garis batas akan memasukkan mereka ke
+          3,9 dan 4,1 praktis sama cepatnya, tetapi logika biasa (crisp) dengan satu garis batas akan memasukkan mereka ke
           dua kategori yang berbeda, seolah-olah selisih 0,2 putaran per detik adalah perbedaan besar.
         </p>
         <div id="demo-crisp" class="demo-crisp"></div>
-        <ul id="pandangan-pakar"></ul>
         <p>
           Logika fuzzy mengatasi hal ini dengan membolehkan satu nilai menjadi anggota beberapa kategori sekaligus,
           masing-masing dengan <b>derajat keanggotaan</b> antara 0 dan 1. Cara ini mirip dengan cara seorang pelatih menilai
@@ -104,6 +107,7 @@
 
       <!-- 3. DATA SMART CUBE -->
       <section id="data" class="kartu bagian">
+        <p class="eyebrow">Bagian 3</p>
         <h2>Dari Smart Cube ke Tiga Angka</h2>
         <p>
           Smart cube mengirim satu sinyal Bluetooth setiap kali sisi kubus diputar. Program mencatat waktu (timestamp)
@@ -118,6 +122,7 @@
 
       <!-- 4. METODE MAMDANI -->
       <section id="metode" class="kartu bagian">
+        <p class="eyebrow">Bagian 4</p>
         <h2>Metode Mamdani</h2>
         <p>Perhitungan berjalan dalam lima tahap berurutan:</p>
         <ol class="alur-tahap">
@@ -165,23 +170,9 @@
         </div>
       </section>
 
-      <section id="kepakaran" class="kartu bagian">
-        <h2>Sumber Kepakaran</h2>
-        <p>Empat pakar speedcubing diwawancarai melalui chat. Jawaban mereka dipakai untuk mengkalibrasi himpunan input dan menyusun basis aturan.</p>
-        <div id="profil-pakar"></div>
-        <div id="jawaban-pakar"></div>
-        <h3>Cara Mengolah Jawaban Pakar</h3>
-        <ol>
-          <li>Tentukan titik pergantian kategori. Jika ada celah, ambil titik tengahnya.</li>
-          <li>Rata-ratakan batas yang dijawab dan bulatkan. Batas ini menjadi titik silang dengan μ = 0,5.</li>
-          <li>Bentuk area peralihan ±1 TPS, ±2 gerakan, dan ±5 poin persentase untuk rasio jeda.</li>
-        </ol>
-        <div id="batas-pakar"></div>
-        <p class="catatan">Tanda — menunjukkan pakar tidak memberikan batas. Kedua batas gerakan Kenneth dicatat 55 karena ia memakai dua kategori. Jawaban “7/8” William diolah sebagai 7.</p>
-      </section>
-
       <!-- 5. VARIABEL -->
       <section id="variabel" class="kartu bagian">
+        <p class="eyebrow">Bagian 5</p>
         <h2>Variabel &amp; Himpunan Fuzzy</h2>
         <p class="catatan">Tabel dan grafik di bawah dibangkitkan langsung dari <code>src/fuzzy/config.js</code>.</p>
         <div id="daftar-variabel" class="grid-variabel"></div>
@@ -189,13 +180,13 @@
 
       <!-- 6. RULE -->
       <section id="rule" class="kartu bagian">
+        <p class="eyebrow">Bagian 6</p>
         <h2>Basis Aturan</h2>
         <p>
           Setiap aturan berbentuk <b>JIKA</b> TPS = … <b>DAN</b> Gerakan = … <b>DAN</b> Jeda = … <b>MAKA</b> Skor = ….
           Ada 3 × 3 × 3 = <span data-jumlah-rule>27</span> kombinasi. Konsekuen tiap aturan disusun dengan sistem poin
           kualitas berikut, sehingga setiap aturan punya alasan yang bisa dijelaskan:
         </p>
-        <p>Jeda diberi bobot dua kali lipat karena tiga dari empat pakar menilainya sebagai faktor utama.</p>
         <div id="tabel-poin"></div>
         <h3>Matriks 27 aturan</h3>
         <p class="catatan">Satu tabel untuk tiap tingkat TPS. Baris = jumlah gerakan, kolom = rasio jeda, isi sel = konsekuen (nomor aturan).</p>
@@ -204,6 +195,7 @@
 
       <!-- 7. REKOMENDASI -->
       <section id="rekomendasi" class="kartu bagian">
+        <p class="eyebrow">Bagian 7</p>
         <h2>Aturan Rekomendasi Latihan</h2>
         <p>
           Selain skor, program memberi saran latihan berdasarkan derajat keanggotaan input. Sebuah saran muncul jika
@@ -215,42 +207,50 @@
 
       <!-- 8. CONTOH MANUAL -->
       <section id="contoh-manual" class="kartu bagian">
+        <p class="eyebrow">Bagian 8</p>
         <h2>Contoh Perhitungan Manual</h2>
-        <p><b>TPS 4, 58 gerakan, rasio jeda 15%.</b></p>
+        <p>Kasus: <b>TPS = 3,5; Gerakan = 70; Jeda = 20%</b>.</p>
         <div class="contoh-langkah">
           <div>
             <h3>Fuzzifikasi</h3>
             <ul>
-              <li>TPS 4 memberi μ lambat = (5 − 4)/(5 − 3) = 0,5, μ sedang = (4 − 3)/(5 − 3) = 0,5, dan μ cepat = 0.</li>
-              <li>58 gerakan berada di plateau normal (56–59), sehingga μ normal = 1 dan kedua kategori lain bernilai 0.</li>
-              <li>Jeda 15% memberi μ sedikit = (20 − 15)/(20 − 10) = 0,5, μ sedang = (15 − 10)/(20 − 10) = 0,5, dan μ banyak = 0.</li>
+              <li>TPS 3,5: lambat = 0; sedang = 1 (3 ≤ 3,5 ≤ 4); cepat = 0</li>
+              <li>Gerakan 70: efisien = 0; normal = 1 (65 ≤ 70 ≤ 75); boros = 0</li>
+              <li>Jeda 20: sedikit = (25 − 20)/(25 − 10) = 0,333; sedang = (20 − 10)/(25 − 10) = 0,667; banyak = 0</li>
             </ul>
           </div>
           <div>
-            <h3>Inferensi (MIN)</h3>
-            <p>Keempat aturan aktif memiliki α = min(0,5 | 1 | 0,5) = 0,5.</p>
+            <h3>Inferensi (rule aktif)</h3>
             <ul>
-              <li>R5 · lambat, normal, jeda sedang → pemula</li>
-              <li>R6 · lambat, normal, jeda sedikit → menengah</li>
-              <li>R14 · sedang, normal, jeda sedang → menengah</li>
-              <li>R15 · sedang, normal, jeda sedikit → menengah</li>
+              <li>R14: sedang ∧ normal ∧ sedang → menengah, α = min(1; 1; 0,667) = 0,667</li>
+              <li>R15: sedang ∧ normal ∧ sedikit → menengah, α = min(1; 1; 0,333) = 0,333</li>
             </ul>
           </div>
           <div>
-            <h3>Komposisi dan agregasi (MAX)</h3>
-            <p>α pemula = 0,5, α menengah = max(0,5 | 0,5 | 0,5) = 0,5, dan α mahir = 0. Potong kurva pemula dan menengah pada 0,5, lalu ambil nilai maksimum pada setiap titik.</p>
+            <h3>Komposisi</h3>
+            <p>α_menengah = max(0,667; 0,333) = 0,667; α_pemula = 0; α_mahir = 0</p>
           </div>
           <div>
-            <h3>Defuzzifikasi dan hasil</h3>
-            <p>Centroid diskrit dengan langkah 0,5 memberi z* = 2454,125 / 70,250 = <b>34,93</b>.</p>
-            <p>Derajat pemula 0,503 sedikit lebih tinggi daripada derajat menengah 0,497, sehingga hasilnya <b>pemula</b>.</p>
+            <h3>Agregasi</h3>
+            <p>Himpunan menengah [25, 45, 55, 75] dipotong pada 0,667. Titik potong sisi naik: z = 25 + 0,667 × 20 = 38,33.
+              Sisi turun: z = 75 − 0,667 × 20 = 61,67.</p>
+          </div>
+          <div>
+            <h3>Defuzzifikasi</h3>
+            <p>Bentuk agregasi simetris terhadap z = 50, sehingga centroid = 50. Versi diskrit (langkah 0,5) di program:
+              z* = 2444,167 / 48,883 = 50,00.</p>
+          </div>
+          <div class="contoh-hasil">
+            <h3>Hasil</h3>
+            <p>Skor 50 → μ_menengah(50) = 1 → kategori <b>Menengah</b>.</p>
           </div>
         </div>
-        <a id="buka-contoh-manual" class="btn utama" href="perhitungan.html">Buka contoh di perhitungan</a>
+        <a class="btn utama" href="perhitungan.html?tps=3.5&amp;gerakan=70&amp;jeda=20&amp;waktu=20&amp;sumber=contoh">Buka di halaman perhitungan</a>
       </section>
 
       <!-- 9. KODE -->
       <section id="kode" class="kartu bagian">
+        <p class="eyebrow">Bagian 9</p>
         <h2>Letak Logika Fuzzy di Kode</h2>
         <p><b>Seluruh perhitungan fuzzy ditulis sendiri tanpa library fuzzy.</b> Modul <code>src/fuzzy/</code> tidak menyentuh
           tampilan (DOM), sehingga bisa diuji terpisah dengan Vitest.</p>
@@ -278,6 +278,7 @@
 
       <!-- 10. KETENTUAN -->
       <section id="ketentuan" class="kartu bagian">
+        <p class="eyebrow">Bagian 10</p>
         <h2>Pemenuhan Ketentuan Tugas</h2>
         <div class="tabel-wrap"><table>
           <thead><tr><th>Ketentuan UAS</th><th>Pemenuhan di CubingCoach</th></tr></thead>
@@ -295,12 +296,14 @@
 
       <!-- 11. REFERENSI -->
       <section id="referensi" class="kartu bagian">
+        <p class="eyebrow">Bagian 11</p>
         <h2>Referensi &amp; Sumber Kepakaran</h2>
         <div id="daftar-referensi"></div>
       </section>
 
       <!-- 12. TIM -->
       <section id="tim" class="kartu bagian">
+        <p class="eyebrow">Bagian 12</p>
         <h2>Tim Pengembang</h2>
         <div id="daftar-tim" class="grid-tim"></div>
       </section>

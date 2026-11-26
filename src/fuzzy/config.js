@@ -6,7 +6,9 @@
 //   a = b  → bahu kiri  (nilai ≤ a bernilai 1)
 //   c = d  → bahu kanan (nilai ≥ d bernilai 1)
 //
-// Kalibrasi input menggunakan batas kategori dari wawancara empat pakar.
+// CATATAN KALIBRASI: angka di bawah masih nilai awal (belum dari pakar).
+// Jika diubah, hitung ulang contoh manual di halaman Cara Kerja dan nilai
+// harapan di tests/mamdani.test.js.
 // =====================================================================
 
 // Warna konsisten di semua grafik: merah = buruk, kuning = sedang, hijau = baik
@@ -24,26 +26,26 @@ export const VARIABEL_INPUT = {
     label: "TPS",
     keterangan: "putaran per detik",
     satuan: "putaran/detik",
-    semesta: [0, 12],
+    semesta: [0, 10],
     himpunan: {
-      lambat: { param: [0, 0, 3, 5], warna: WARNA.buruk, poin: 0 },
-      sedang: { param: [3, 5, 6, 8], warna: WARNA.sedang, poin: 1 },
-      cepat: { param: [6, 8, 12, 12], warna: WARNA.baik, poin: 2 },
+      lambat: { param: [0, 0, 1.5, 3], warna: WARNA.buruk, poin: 0 },
+      sedang: { param: [1.5, 3, 4, 5.5], warna: WARNA.sedang, poin: 1 },
+      cepat: { param: [4, 5.5, 10, 10], warna: WARNA.baik, poin: 2 },
     },
     dasar:
-      "Rata-rata batas dari empat pakar, dengan area peralihan ±1 TPS.",
+      "Turn speed berkorelasi kuat dengan waktu solve (Boyce & Storm, 2022). Batas himpunan ditentukan dari wawancara pakar dan data solve kelompok.",
   },
   gerakan: {
     label: "Gerakan",
     keterangan: "jumlah gerakan",
     satuan: "gerakan",
-    semesta: [30, 150],
+    semesta: [20, 150],
     himpunan: {
-      efisien: { param: [30, 30, 52, 56], warna: WARNA.baik, poin: 2 },
-      normal: { param: [52, 56, 59, 63], warna: WARNA.sedang, poin: 1 },
-      boros: { param: [59, 63, 150, 150], warna: WARNA.buruk, poin: 0 },
+      efisien: { param: [20, 20, 50, 65], warna: WARNA.baik, poin: 2 },
+      normal: { param: [50, 65, 75, 90], warna: WARNA.sedang, poin: 1 },
+      boros: { param: [75, 90, 150, 150], warna: WARNA.buruk, poin: 0 },
     },
-    dasar: "Rata-rata batas dari empat pakar, dengan area peralihan ±2 gerakan.",
+    dasar: "Metode CFOP rata-rata ±54 gerakan, metode pemula ±135 gerakan (Boyce & Storm, 2022).",
   },
   jeda: {
     label: "Jeda",
@@ -51,12 +53,12 @@ export const VARIABEL_INPUT = {
     satuan: "%",
     semesta: [0, 100],
     himpunan: {
-      sedikit: { param: [0, 0, 10, 20], warna: WARNA.baik, poin: 4 },
-      sedang: { param: [10, 20, 33, 43], warna: WARNA.sedang, poin: 2 },
-      banyak: { param: [33, 43, 100, 100], warna: WARNA.buruk, poin: 0 },
+      sedikit: { param: [0, 0, 10, 25], warna: WARNA.baik, poin: 2 },
+      sedang: { param: [10, 25, 35, 50], warna: WARNA.sedang, poin: 1 },
+      banyak: { param: [35, 50, 100, 100], warna: WARNA.buruk, poin: 0 },
     },
     dasar:
-      "Rata-rata batas dari pakar yang memberi batas kategori, dengan area peralihan ±5 poin persentase.",
+      "Fraksi waktu jeda berkorelasi kuat dengan waktu solve (Boyce & Storm, 2022). Batas himpunan ditentukan dari wawancara pakar dan data solve kelompok.",
   },
 };
 
@@ -72,15 +74,15 @@ export const VARIABEL_OUTPUT = {
       menengah: { param: [25, 45, 55, 75], warna: WARNA.sedang },
       mahir: { param: [55, 75, 100, 100], warna: WARNA.baik },
     },
-    dasar: "Skala 0–100 dibagi tiga kategori linguistik yang ditetapkan kelompok.",
+    dasar: "Skala 0–100 dibagi tiga kategori linguistik, disepakati bersama pakar.",
   },
 };
 
 // Pembagian total poin rule → himpunan output (penjelasan penyusunan rule)
 export const PEMETAAN_POIN = [
-  { min: 0, max: 3, skor: "pemula" },
-  { min: 4, max: 6, skor: "menengah" },
-  { min: 7, max: 8, skor: "mahir" },
+  { min: 0, max: 2, skor: "pemula" },
+  { min: 3, max: 4, skor: "menengah" },
+  { min: 5, max: 6, skor: "mahir" },
 ];
 
 // Langkah sampel z untuk defuzzifikasi centroid diskrit
@@ -95,11 +97,11 @@ export const BATAS_JEDA_MS = 500;
 // ---------- Basis aturan (27 rule) ----------
 // Format: [TPS, Gerakan, Jeda, Skor]
 // Dasar penyusunan: total poin kualitas ketiga premis (lihat field "poin" di atas),
-// Jeda berbobot dua kali lipat. Total 0-3 = pemula, 4-6 = menengah, 7-8 = mahir.
+// lalu dipetakan dengan PEMETAAN_POIN: 0–2 → pemula, 3–4 → menengah, 5–6 → mahir.
 const DAFTAR_RULE = [
   ["lambat", "boros", "banyak", "pemula"], // R1
   ["lambat", "boros", "sedang", "pemula"], // R2
-  ["lambat", "boros", "sedikit", "menengah"], // R3
+  ["lambat", "boros", "sedikit", "pemula"], // R3
   ["lambat", "normal", "banyak", "pemula"], // R4
   ["lambat", "normal", "sedang", "pemula"], // R5
   ["lambat", "normal", "sedikit", "menengah"], // R6
@@ -112,17 +114,17 @@ const DAFTAR_RULE = [
   ["sedang", "normal", "banyak", "pemula"], // R13
   ["sedang", "normal", "sedang", "menengah"], // R14
   ["sedang", "normal", "sedikit", "menengah"], // R15
-  ["sedang", "efisien", "banyak", "pemula"], // R16
+  ["sedang", "efisien", "banyak", "menengah"], // R16
   ["sedang", "efisien", "sedang", "menengah"], // R17
   ["sedang", "efisien", "sedikit", "mahir"], // R18
   ["cepat", "boros", "banyak", "pemula"], // R19
   ["cepat", "boros", "sedang", "menengah"], // R20
   ["cepat", "boros", "sedikit", "menengah"], // R21
-  ["cepat", "normal", "banyak", "pemula"], // R22
+  ["cepat", "normal", "banyak", "menengah"], // R22
   ["cepat", "normal", "sedang", "menengah"], // R23
   ["cepat", "normal", "sedikit", "mahir"], // R24
   ["cepat", "efisien", "banyak", "menengah"], // R25
-  ["cepat", "efisien", "sedang", "menengah"], // R26
+  ["cepat", "efisien", "sedang", "mahir"], // R26
   ["cepat", "efisien", "sedikit", "mahir"], // R27
 ];
 

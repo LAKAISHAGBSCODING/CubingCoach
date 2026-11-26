@@ -1,7 +1,6 @@
 // Titik masuk halaman Detail Perhitungan (perhitungan.html).
 // Menampilkan 7 langkah Mamdani dengan angka asli dari infer().
 import "./style.css";
-import { CONTOH_MANUAL } from "./content/pakar.js";
 import { infer } from "./fuzzy/mamdani.js";
 import { VARIABEL_INPUT, VARIABEL_OUTPUT } from "./fuzzy/config.js";
 import { renderSteps, renderRules, gambarSemua } from "./ui/renderSteps.js";
@@ -9,6 +8,7 @@ import { ambilRiwayat, ambilInputTerakhir } from "./storage/history.js";
 import { r, esc } from "./ui/format.js";
 
 const $ = (sel) => document.querySelector(sel);
+const CONTOH ={ tps: 3.5, gerakan: 70, jeda: 20, waktu: 20, sumber: "contoh" };
 
 const elSim = {
   input: $("#sim-input"),
@@ -63,12 +63,12 @@ function bacaDataTerakhir() {
   if (q.has("tps") && nilai.every(Number.isFinite)) {
     const sumber = q.get("sumber") || "beranda";
     const waktu = q.has("waktu") ? Number(q.get("waktu")) : undefined;
-    const info = sumber === "contoh" ? "Kasus contoh dari halaman Cara Kerja." : `Penilaian yang dibuka dari Beranda (sumber: ${sumber}).`;
+    const info = sumber === "contoh" ? "Kasus contoh perhitungan manual (TPS 3.5, gerakan 70, jeda 20%)." : `Penilaian yang dibuka dari Beranda (sumber: ${sumber}).`;
     return { data: { tps: nilai[0], gerakan: nilai[1], jeda: nilai[2], waktu, sumber }, info };
   }
   const t = ambilInputTerakhir();
   if (t) return { data: t, info: `Penilaian terakhir (sumber: ${t.sumber ?? "–"}).` };
-  return { data: CONTOH_MANUAL, info: "Belum ada solve yang dinilai. Menampilkan contoh dari halaman Cara Kerja." };
+  return { data: CONTOH, info: "Belum ada solve yang dinilai. Menampilkan contoh: TPS 3.5, gerakan 70, jeda 20%." };
 }
 
 // ---------- Sumber: Dari riwayat ----------
@@ -150,7 +150,7 @@ function pilihMode(mode) {
     if (d) hitung(d);
   } else {
     // Slider dimulai dari data yang sedang tampil
-    isiSlider(dataSim ?? CONTOH_MANUAL);
+    isiSlider(dataSim ?? CONTOH);
     hitung(dataDariSlider());
   }
 }

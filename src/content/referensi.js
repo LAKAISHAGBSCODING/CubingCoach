@@ -1,5 +1,3 @@
-import { PAKAR } from "./pakar.js";
-
 // Daftar referensi halaman Cara Kerja (format APA).
 // Field: penulis, tahun, judul, terbitan (dicetak miring), detail, url, catatan, todo.
 // Item dengan todo: true masih placeholder — WAJIB dilengkapi kelompok, jangan dikarang.
@@ -53,9 +51,14 @@ export const REFERENSI = [
   },
   {
     grup: "D. Sumber kepakaran (wawancara)",
-    item: PAKAR.map(({ nama }) => ({
-      teksBebas: `Wawancara melalui chat dengan ${nama}.`,
-    })),
+    item: [
+      {
+        teksBebas:
+          'Wawancara dengan [Nama pakar], [pengalaman, mis. "cuber WCA sejak 20xx, rata-rata 3x3 xx detik"], [tanggal].',
+        todo: true,
+        catatan: "TODO: lengkapi. Digunakan untuk menentukan batas himpunan dan memvalidasi basis aturan.",
+      },
+    ],
   },
   {
     grup: "E. Pustaka teknis",
