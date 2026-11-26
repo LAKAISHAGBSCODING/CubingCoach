@@ -13,7 +13,6 @@
       <div class="wadah kepala-baris">
         <div>
           <a class="merek" href="./">CubingCoach</a>
-          <p class="sub">Ukur performa solve rubik 3x3 kamu dan dapatkan saran latihan.</p>
         </div>
         <nav class="nav-utama" aria-label="Navigasi utama">
           <a href="./" aria-current="page">Beranda</a>
@@ -28,14 +27,14 @@
         <!-- 1. SOLVE DENGAN SMART CUBE -->
         <section id="smartcube" class="kartu">
           <div class="judul-baris">
-            <h2><span class="no">1</span> Solve dengan Smart Cube</h2>
+            <h2>Solve dengan Smart Cube</h2>
             <button type="button" id="btn-buka-manual" class="btn kecil" aria-controls="manual" aria-expanded="false">Input manual</button>
           </div>
           <p id="bt-status" class="status" data-jenis="info" role="status" aria-live="polite">Belum terhubung.</p>
           <div class="tombol-baris">
             <button type="button" id="btn-hubung" class="btn utama" title="QiYi, GAN 356i lama, GoCube, Giiker, Heykube">Hubungkan kubus</button>
             <button type="button" id="btn-hubung-gan" class="btn" title="GAN model baru: i Carry, i Carry 2, i 3, GAN12 ui, GAN14 ui, dll.">Hubungkan GAN</button>
-            <button type="button" id="btn-acak" class="btn">Buat acakan</button>
+            <button type="button" id="btn-acak" class="btn">Acak kubus</button>
             <button type="button" id="btn-solved" class="btn kecil btn-koreksi" disabled
               title="Tekan hanya jika gambar 3D berbeda dengan kubus di tanganmu, dan kubus di tanganmu sedang solved.">Gambar salah? Reset</button>
           </div>
@@ -57,17 +56,21 @@
             </div>
             <p id="acakan" class="acakan"></p>
           </div>
-          <div id="player" class="player"><span class="catatan">Tampilan 3D muncul setelah kubus terhubung.</span></div>
-          <div class="tombol-baris">
-            <button type="button" id="btn-mulai" class="btn utama" disabled>Mulai solve</button>
-            <button type="button" id="btn-selesai" class="btn" disabled>Selesai</button>
-            <span id="live-state" class="state" data-state="idle">idle</span>
+          <div class="meja-solve">
+            <div class="panel-timer">
+              <dl class="ringkas live">
+                <div><dt>Waktu</dt><dd id="live-waktu">0.00</dd></div>
+                <div><dt>Gerakan</dt><dd id="live-gerakan">0</dd></div>
+                <div><dt>TPS</dt><dd id="live-tps">0.00</dd></div>
+              </dl>
+              <div class="tombol-baris">
+                <button type="button" id="btn-mulai" class="btn utama" disabled>Mulai</button>
+                <button type="button" id="btn-selesai" class="btn" disabled>Selesai</button>
+                <span id="live-state" class="state" data-state="idle">idle</span>
+              </div>
+            </div>
+            <div id="player" class="player"><span class="catatan">Tampilan 3D muncul setelah kubus terhubung.</span></div>
           </div>
-          <dl class="ringkas live">
-            <div><dt>Waktu</dt><dd id="live-waktu">0.00</dd></div>
-            <div><dt>Gerakan</dt><dd id="live-gerakan">0</dd></div>
-            <div><dt>TPS</dt><dd id="live-tps">0.00</dd></div>
-          </dl>
           <p id="kondisi-kubus" class="kondisi-kubus" hidden aria-live="polite"></p>
           <p id="daftar-gerakan" class="gerakan mono" aria-label="Daftar gerakan"></p>
         </section>
@@ -75,7 +78,7 @@
         <!-- 2. INPUT MANUAL -->
         <section id="manual" class="kartu" hidden>
           <div class="judul-baris">
-            <h2><span class="no">2</span> Input Manual</h2>
+            <h2>Input Manual</h2>
             <button type="button" id="btn-tutup-manual" class="btn kecil" aria-label="Tutup input manual">Tutup</button>
           </div>
           <p class="catatan">Tidak perlu Bluetooth. TPS dihitung otomatis = gerakan ÷ waktu.</p>
@@ -103,7 +106,7 @@
 
       <!-- 3. HASIL PENILAIAN -->
       <section id="hasil-bagian" class="kartu">
-        <h2><span class="no">3</span> Hasil Penilaian</h2>
+        <h2>Hasil Penilaian</h2>
         <div id="hasil">
           <p class="catatan">Belum ada penilaian. Lakukan solve dengan smart cube atau buka Input manual.</p>
         </div>
@@ -113,7 +116,7 @@
       <!-- 4. RIWAYAT -->
       <section id="riwayat-bagian" class="kartu">
         <div class="judul-baris">
-          <h2><span class="no">4</span> Riwayat</h2>
+          <h2>Riwayat</h2>
           <button type="button" id="btn-hapus" class="btn bahaya kecil">Hapus riwayat</button>
         </div>
         <div id="riwayat"></div>

@@ -101,7 +101,7 @@ jeda    = Σ selisih antar-putaran > 500 ms ÷ total waktu × 100   persen
 
 | Tahap | Keterangan |
 |---|---|
-| **Input** | TPS (0–10), jumlah gerakan (20–150), rasio jeda (0–100%) |
+| **Input** | TPS (0–12), jumlah gerakan (30–150), rasio jeda (0–100%) |
 | **1. Fuzzifikasi** | Fungsi keanggotaan trapesium, 3 himpunan per variabel |
 | **2. Inferensi** | 27 rule, operator DAN = MIN: `α = min(μ_TPS, μ_Gerakan, μ_Jeda)` |
 | **3. Komposisi** | α terbesar untuk tiap himpunan output (MAX) |
@@ -109,15 +109,13 @@ jeda    = Σ selisih antar-putaran > 500 ms ÷ total waktu × 100   persen
 | **5. Defuzzifikasi** | Centroid diskrit, langkah 0,5: `z* = Σ(z·μ(z)) / Σμ(z)` |
 | **Output** | Skor 0–100, kategori dengan μ(z*) terbesar, rekomendasi latihan |
 
-Konsekuen tiap rule disusun dengan sistem poin kualitas: tiap himpunan bernilai 0 (buruk), 1 (sedang), atau
-2 (baik). Total poin 0–2 → pemula, 3–4 → menengah, 5–6 → mahir.
+Konsekuen tiap rule disusun dari poin kualitas. TPS dan gerakan masing-masing bernilai 0–2, sedangkan jeda berbobot dua kali lipat (0, 2, atau 4). Total 0–3 masuk pemula, 4–6 menengah, dan 7–8 mahir.
 
-**Contoh** (dipakai juga di laporan): TPS 3,5; gerakan 70; jeda 20%.
+**Contoh** dengan TPS 4, 58 gerakan, dan rasio jeda 15%.
 
-- μ TPS sedang = 1, μ gerakan normal = 1, μ jeda sedikit = 0,333, μ jeda sedang = 0,667
-- Rule aktif: R14 (α = 0,667 → menengah) dan R15 (α = 0,333 → menengah)
-- α menengah = max(0,667; 0,333) = 0,667
-- `z* = 2444,167 / 48,883 = 50,00` → kategori **menengah**
+- μ TPS lambat dan sedang = 0,5, μ gerakan normal = 1, μ jeda sedikit dan sedang = 0,5.
+- R5 mengaktifkan pemula, sedangkan R6, R14, dan R15 mengaktifkan menengah. Semua α = 0,5.
+- Centroid diskrit memberi `z* = 2454,125 / 70,250 = 34,93`, kategori **pemula**.
 
 ---
 

@@ -13,6 +13,7 @@ import { ATURAN_REKOMENDASI, REKOMENDASI_SEIMBANG } from "../fuzzy/recommendatio
 import { hitungStatistik } from "../cube/solveTracker.js";
 import { gambarKeanggotaan } from "./charts.js";
 import { REFERENSI } from "../content/referensi.js";
+import { BATAS_PAKAR, PAKAR } from "../content/pakar.js";
 import { TIM } from "../content/tim.js";
 import { f, r, esc, badge } from "./format.js";
 
@@ -29,11 +30,32 @@ function bentuk([a, b, c, d]) {
   return "trapesium";
 }
 
+function tabelPakar(judul, kolom, baris) {
+  const kepala = kolom.map((k) => `<th scope="col">${esc(k)}</th>`).join("");
+  const isi = baris.map(([nama, ...data]) =>
+    `<tr><th scope="row">${esc(nama)}</th>${data.map((nilai) => `<td>${esc(nilai)}</td>`).join("")}</tr>`
+  ).join("");
+  return `<div class="tabel-wrap"><table><caption>${esc(judul)}</caption>
+    <thead><tr>${kepala}</tr></thead><tbody>${isi}</tbody></table></div>`;
+}
+
+export function renderPakar({ profil, jawaban, batas, pandangan }) {
+  profil.innerHTML = tabelPakar("Profil pakar", ["Pakar", "Pengalaman", "Pencapaian"],
+    PAKAR.map((p) => [p.nama, p.pengalaman, p.pencapaian]));
+  jawaban.innerHTML = tabelPakar("Rekap jawaban", ["Pakar", "TPS", "Gerakan", "Jeda", "Faktor utama"],
+    PAKAR.map((p) => [p.nama, p.tps, p.gerakan, p.jeda, p.faktor]));
+  batas.innerHTML = tabelPakar("Batas hasil wawancara",
+    ["Peralihan", ...PAKAR.map((p) => p.nama), "Rata-rata", "Dipakai"], BATAS_PAKAR);
+  pandangan.innerHTML = PAKAR.filter((p) => p.penilaian)
+    .map((p) => `<li><b>${esc(p.nama)}</b> · ${esc(p.penilaian)}</li>`).join("");
+}
+
 // ---------- Bagian 2: contoh batas tegas vs fuzzy ----------
 export function renderDemoCrisp(wadah) {
   const v = VARIABEL_INPUT.tps;
-  // Batas tegas diambil dari titik awal himpunan "cepat" (a), agar ikut config
-  const batas = v.himpunan.cepat.param[0];
+  // Batas tegas diambil dari titik silang himpunan "sedang" dan "cepat", agar ikut config
+  const [a, b] = v.himpunan.cepat.param;
+  const batas = (a + b) / 2;
   const nilai = [batas - 0.1, batas + 0.1];
   const baris = nilai
     .map((x) => {

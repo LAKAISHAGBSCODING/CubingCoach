@@ -9,12 +9,12 @@ describe("rekomendasi", () => {
       "Pelajari F2L intuitif / metode lebih efisien (CFOP).",
       "Latih lookahead: solve pelan tanpa berhenti.",
     ]);
-    // tps 3.5 → sedang (bukan lambat); jeda 20 → sedang 0.667 ≥ 0.5
-    expect(infer({ tps: 3.5, gerakan: 70, jeda: 20 }).rekomendasi).toEqual([
+    // TPS dan rasio jeda berada di plateau sedang.
+    expect(infer({ tps: 5.5, gerakan: 57, jeda: 25 }).rekomendasi).toEqual([
       "Latih algoritma yang sering dipakai agar eksekusi lebih cepat.",
       "Latihan slow turning untuk mengurangi waktu diam.",
     ]);
-    expect(infer({ tps: 7, gerakan: 40, jeda: 5 }).rekomendasi).toEqual([
+    expect(infer({ tps: 8, gerakan: 40, jeda: 5 }).rekomendasi).toEqual([
       "Performa seimbang, lanjutkan ke algoritma lanjutan (OLL/PLL penuh).",
     ]);
   });
@@ -35,25 +35,26 @@ const dekat = (nyata, harapan) => expect(Math.abs(nyata - harapan)).toBeLessThan
 
 describe("infer() — Mamdani + centroid langkah 0.5", () => {
   it.each([
-    [1.2, 120, 60, 17.85, "pemula", 1],
-    [3.5, 70, 20, 50.0, "menengah", 2],
-    [6.0, 55, 8, 80.77, "mahir", 2],
-    [2.8, 70, 20, 45.32, "menengah", 4],
+    [3, 70, 30, 17.85, "pemula", [2]],
+    [2, 110, 55, 17.85, "pemula", [1]],
+    [4, 58, 15, 34.93, "pemula", [5, 6, 14, 15]],
+    [5.5, 57, 25, 50, "menengah", [14]],
+    [7, 50, 8, 80.02, "mahir", [18, 27]],
   ])("tps %s, gerakan %s, jeda %s → %s (%s)", (tps, gerakan, jeda, skor, kategori, aktif) => {
     const h = infer({ tps, gerakan, jeda });
     dekat(h.skor, skor);
     expect(h.kategori).toBe(kategori);
-    expect(h.rules.filter((r) => r.alpha > 0)).toHaveLength(aktif);
+    expect(h.rules.filter((r) => r.alpha > 0).map((r) => r.no)).toEqual(aktif);
   });
 
   it("mengikuti kontrak output", () => {
-    const h = infer({ tps: 3.5, gerakan: 70, jeda: 20 });
+    const h = infer({ tps: 4, gerakan: 58, jeda: 15 });
     expect(h.rules).toHaveLength(27);
     expect(h.xs).toHaveLength(201);
     expect(h.xs[200]).toBe(100);
     expect(h.num / h.den).toBeCloseTo(h.skor, 10);
-    expect(h.num).toBeCloseTo(2444.167, 2);
-    expect(h.den).toBeCloseTo(48.883, 2);
+    expect(h.num).toBeCloseTo(2454.125, 2);
+    expect(h.den).toBeCloseTo(70.25, 2);
     expect(Object.keys(h.mu.tps)).toEqual(["lambat", "sedang", "cepat"]);
     expect(h.rekomendasi.length).toBeGreaterThan(0);
   });
