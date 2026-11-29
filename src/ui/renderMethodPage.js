@@ -14,6 +14,14 @@ import { hitungStatistik } from "../cube/solveTracker.js";
 import { gambarKeanggotaan } from "./charts.js";
 import { REFERENSI } from "../content/referensi.js";
 import { TIM } from "../content/tim.js";
+import {
+  METODE_WAWANCARA,
+  PROFIL_PAKAR,
+  REKAP_JAWABAN_PAKAR,
+  KUTIPAN_SAMAR,
+  LANGKAH_OLAH_PAKAR,
+  TABEL_OLAH_PAKAR,
+} from "../content/pakar.js";
 import { f, r, esc, badge } from "./format.js";
 
 const SEMUA_VAR = [
@@ -52,7 +60,92 @@ export function renderDemoCrisp(wadah) {
     <p class="catatan">Dengan logika fuzzy, perubahan kecil pada input hanya menghasilkan perubahan kecil pada penilaian.</p>`;
 }
 
-// ---------- Bagian 4: variabel & himpunan ----------
+// ---------- Bagian 2: kutipan pakar tentang perbedaan persepsi ----------
+export function renderKutipanPakar(wadah) {
+  if (!wadah) return;
+  const baris = KUTIPAN_SAMAR.map(
+    (k) => `<li><b>${esc(k.pakar)}</b> (${esc(k.konteks)}): "${esc(k.kutipan)}"</li>`,
+  ).join("");
+  wadah.innerHTML = `<div class="kotak-info">
+    <b>Bukti perbedaan persepsi langsung dari wawancara pakar (soal 5b):</b>
+    <ul>${baris}</ul>
+  </div>`;
+}
+
+// ---------- Bagian 5: sumber kepakaran ----------
+export function renderSumberKepakaran(wadah) {
+  if (!wadah) return;
+  const barisProfil = PROFIL_PAKAR.map(
+    (p) => `<tr>
+      <td><b>${esc(p.nama)}</b><div class="catatan">${esc(p.media)} · ${esc(p.tanggal)}</div></td>
+      <td>${esc(p.pengalaman)}</td>
+      <td>${esc(p.pencapaian)}</td>
+    </tr>`,
+  ).join("");
+
+  const barisRekap = REKAP_JAWABAN_PAKAR.map(
+    (row) => `<tr>
+      <td><b>${esc(row.pertanyaan)}</b></td>
+      <td>${esc(row.jawaban.faris)}</td>
+      <td>${esc(row.jawaban.william)}</td>
+      <td>${esc(row.jawaban.kenneth)}</td>
+      <td>${esc(row.jawaban.ida)}</td>
+    </tr>`,
+  ).join("");
+
+  wadah.innerHTML = `
+    <p>${esc(METODE_WAWANCARA)}</p>
+    <h3>Profil 4 pakar</h3>
+    <div class="tabel-wrap"><table class="kecil">
+      <thead><tr><th>Pakar &amp; Wawancara</th><th>Pengalaman</th><th>Pencapaian</th></tr></thead>
+      <tbody class="bungkus-semua">${barisProfil}</tbody>
+    </table></div>
+    <h3>Rekap jawaban pakar</h3>
+    <div class="tabel-wrap"><table class="kecil">
+      <thead><tr><th>Pertanyaan</th><th>Faris</th><th>William</th><th>Kenneth</th><th>Ida Putu</th></tr></thead>
+      <tbody class="bungkus-semua">${barisRekap}</tbody>
+    </table></div>`;
+}
+
+// ---------- Bagian 6: cara mengolah jawaban pakar ----------
+export function renderOlahPakar(wadah) {
+  if (!wadah) return;
+  const langkah = LANGKAH_OLAH_PAKAR.map(
+    (l) => `<li><b>${esc(l.judul)}.</b> ${esc(l.deskripsi)}</li>`,
+  ).join("");
+
+  const tabel = TABEL_OLAH_PAKAR.map((t) => {
+    const baris = t.baris
+      .map(
+        (b) => `<tr>
+          <td>${esc(b.batas)}</td>
+          <td class="num">${esc(b.faris)}</td>
+          <td class="num">${esc(b.william)}</td>
+          <td class="num">${esc(b.kenneth)}</td>
+          <td class="num">${esc(b.ida)}</td>
+          <td class="num">${esc(b.rata)}</td>
+          <td class="num"><b>${esc(b.dipakai)}</b></td>
+        </tr>`,
+      )
+      .join("");
+    return `<h3>${esc(t.variabel)}</h3>
+      <div class="tabel-wrap"><table class="kecil">
+        <thead><tr><th>Batas</th><th class="num">Faris</th><th class="num">William</th><th class="num">Kenneth</th><th class="num">Ida Putu</th><th class="num">Rata-rata</th><th class="num">Dipakai</th></tr></thead>
+        <tbody>${baris}</tbody>
+      </table></div>
+      <p class="catatan">${esc(t.catatan)}</p>`;
+  }).join("");
+
+  wadah.innerHTML = `<ol>${langkah}</ol>${tabel}`;
+}
+
+// ---------- Bagian 7: variabel & himpunan ----------
+const DASAR_PAKAR = {
+  tps: "Rata-rata batas dari 4 pakar, area peralihan ±1 (±1 / ±2 / ±5%)",
+  gerakan: "Rata-rata batas dari 4 pakar, area peralihan ±2 (±1 / ±2 / ±5%)",
+  jeda: "Rata-rata batas dari 4 pakar, area peralihan ±5% (±1 / ±2 / ±5%)",
+};
+
 export function renderVariabel(wadah) {
   wadah.innerHTML = SEMUA_VAR.map(([k, v, jenis]) => {
     const baris = Object.entries(v.himpunan)
@@ -64,6 +157,7 @@ export function renderVariabel(wadah) {
     const legenda = Object.entries(v.himpunan)
       .map(([n, h]) => `<span class="leg" style="--c:${h.warna}">${esc(n)}</span>`)
       .join("");
+    const dasar = DASAR_PAKAR[k] ?? v.dasar;
     return `<article class="var-card">
       <h3>${esc(v.label)} <span class="catatan">— ${esc(v.keterangan)}</span></h3>
       <dl class="var-info">
@@ -76,7 +170,7 @@ export function renderVariabel(wadah) {
       <div class="tabel-wrap"><table class="kecil">
         <thead><tr><th>Himpunan</th><th>a</th><th>b</th><th>c</th><th>d</th><th>Bentuk</th></tr></thead>
         <tbody>${baris}</tbody></table></div>
-      <p class="dasar"><b>Dasar penentuan:</b> ${esc(v.dasar)}</p>
+      <p class="dasar"><b>Dasar penentuan:</b> ${esc(dasar)}</p>
     </article>`;
   }).join("");
   gambarVariabel(wadah);
@@ -106,10 +200,15 @@ export function renderRule(wadahPoin, wadahTabel) {
   const pemetaan = PEMETAAN_POIN.map(
     (p) => `${p.min}–${p.max} → ${badge(p.skor, VARIABEL_OUTPUT.skor.himpunan[p.skor].warna)}`,
   ).join(" &nbsp; ");
+  const r14 = RULES.find((x) => x.no === 14);
+  const r14Poin = r14 ? POIN("tps", r14.tps) + POIN("gerakan", r14.gerakan) + POIN("jeda", r14.jeda) : 0;
+  const r14Teks = r14
+    ? `Contoh: R14 = ${r14.tps} (${POIN("tps", r14.tps)}) + ${r14.gerakan} (${POIN("gerakan", r14.gerakan)}) + ${r14.jeda} (${POIN("jeda", r14.jeda)}) = ${r14Poin} → ${r14.skor}.`
+    : "";
   wadahPoin.innerHTML = `<div class="tabel-wrap"><table class="kecil">
       <thead><tr><th>Variabel</th><th>Poin kualitas himpunan</th></tr></thead>
       <tbody>${barisPoin}<tr><td><b>Total poin</b></td><td>${pemetaan}</td></tr></tbody></table></div>
-    <p class="catatan">Contoh: R14 = sedang (1) + normal (1) + sedang (1) = 3 → menengah.</p>`;
+    <p class="catatan">${esc(r14Teks)}</p>`;
 
   renderMatriksRule(wadahTabel);
 }

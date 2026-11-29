@@ -4,7 +4,10 @@ import "./style.css";
 import { VARIABEL_INPUT, VARIABEL_OUTPUT, RULES, LANGKAH_CENTROID, AMBANG_REKOMENDASI } from "./fuzzy/config.js";
 import {
   renderDemoCrisp,
+  renderKutipanPakar,
   renderTimeline,
+  renderSumberKepakaran,
+  renderOlahPakar,
   renderVariabel,
   gambarVariabel,
   renderRule,
@@ -28,7 +31,10 @@ $('[data-stat="rule"]').textContent = RULES.length;
 $('[data-stat="sampel"]').textContent = Math.round((zMax - zMin) / LANGKAH_CENTROID) + 1;
 
 renderDemoCrisp($("#demo-crisp"));
+renderKutipanPakar($("#kutipan-pakar"));
 renderTimeline($("#timeline-contoh"), $("#rumus-statistik"));
+renderSumberKepakaran($("#sumber-kepakaran"));
+renderOlahPakar($("#cara-olah-pakar"));
 renderVariabel($("#daftar-variabel"));
 renderRule($("#tabel-poin"), $("#matriks-rule"));
 renderRekomendasi($("#tabel-rekomendasi"));

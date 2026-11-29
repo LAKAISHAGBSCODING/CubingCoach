@@ -92,6 +92,7 @@
           masing-masing dengan <b>derajat keanggotaan</b> antara 0 dan 1. Cara ini mirip dengan cara seorang pelatih menilai
           muridnya: "sudah cukup cepat, tapi masih sering berhenti", bukan sekadar lulus atau tidak lulus.
         </p>
+        <div id="kutipan-pakar"></div>
         <p>
           Topik ini juga dekat dengan kehidupan sehari-hari. Rubik adalah hobi yang populer, dan banyak pemain kesulitan
           mengetahui kelemahannya secara objektif. Data dari smart cube memberikan angka, dan logika fuzzy mengubah angka
@@ -170,22 +171,39 @@
         </div>
       </section>
 
-      <!-- 5. VARIABEL -->
-      <section id="variabel" class="kartu bagian">
+      <!-- 5. SUMBER KEPAKARAN -->
+      <section id="pakar" class="kartu bagian">
         <p class="eyebrow">Bagian 5</p>
+        <h2>Sumber Kepakaran</h2>
+        <div id="sumber-kepakaran"></div>
+      </section>
+
+      <!-- 6. CARA MENGOLAH JAWABAN PAKAR -->
+      <section id="olah-pakar" class="kartu bagian">
+        <p class="eyebrow">Bagian 6</p>
+        <h2>Cara Mengolah Jawaban Pakar</h2>
+        <div id="cara-olah-pakar"></div>
+      </section>
+
+      <!-- 7. VARIABEL -->
+      <section id="variabel" class="kartu bagian">
+        <p class="eyebrow">Bagian 7</p>
         <h2>Variabel &amp; Himpunan Fuzzy</h2>
         <p class="catatan">Tabel dan grafik di bawah dibangkitkan langsung dari <code>src/fuzzy/config.js</code>.</p>
         <div id="daftar-variabel" class="grid-variabel"></div>
       </section>
 
-      <!-- 6. RULE -->
+      <!-- 8. RULE -->
       <section id="rule" class="kartu bagian">
-        <p class="eyebrow">Bagian 6</p>
+        <p class="eyebrow">Bagian 8</p>
         <h2>Basis Aturan</h2>
         <p>
           Setiap aturan berbentuk <b>JIKA</b> TPS = … <b>DAN</b> Gerakan = … <b>DAN</b> Jeda = … <b>MAKA</b> Skor = ….
           Ada 3 × 3 × 3 = <span data-jumlah-rule>27</span> kombinasi. Konsekuen tiap aturan disusun dengan sistem poin
-          kualitas berikut, sehingga setiap aturan punya alasan yang bisa dijelaskan:
+          kualitas: TPS (0/1/2), Gerakan (0/1/2), dan <b>Jeda diberi bobot dua kali lipat</b> (banyak = 0, sedang = 2,
+          sedikit = 4) sehingga total poin berada pada rentang 0–8 (0–3 = pemula, 4–6 = menengah, 7–8 = mahir). Pembobotan
+          ganda pada jeda didasarkan pada wawancara pakar—<b>3 dari 4 pakar</b> (Faris, William, dan Ida Putu) menyebut
+          jeda/lookahead sebagai faktor paling menentukan, dan level mahir hanya dapat dicapai jika jedanya sedikit.
         </p>
         <div id="tabel-poin"></div>
         <h3>Matriks 27 aturan</h3>
@@ -193,9 +211,9 @@
         <div id="matriks-rule" class="grid-matriks"></div>
       </section>
 
-      <!-- 7. REKOMENDASI -->
+      <!-- 9. REKOMENDASI -->
       <section id="rekomendasi" class="kartu bagian">
-        <p class="eyebrow">Bagian 7</p>
+        <p class="eyebrow">Bagian 9</p>
         <h2>Aturan Rekomendasi Latihan</h2>
         <p>
           Selain skor, program memberi saran latihan berdasarkan derajat keanggotaan input. Sebuah saran muncul jika
@@ -205,52 +223,55 @@
         <div id="tabel-rekomendasi"></div>
       </section>
 
-      <!-- 8. CONTOH MANUAL -->
+      <!-- 10. CONTOH MANUAL -->
       <section id="contoh-manual" class="kartu bagian">
-        <p class="eyebrow">Bagian 8</p>
+        <p class="eyebrow">Bagian 10</p>
         <h2>Contoh Perhitungan Manual</h2>
-        <p>Kasus: <b>TPS = 3,5; Gerakan = 70; Jeda = 20%</b>.</p>
+        <p>Kasus: <b>TPS = 4; Gerakan = 58; Jeda = 15%</b> (menggunakan himpunan dan 27 aturan hasil wawancara pakar).</p>
         <div class="contoh-langkah">
           <div>
             <h3>Fuzzifikasi</h3>
             <ul>
-              <li>TPS 3,5: lambat = 0; sedang = 1 (3 ≤ 3,5 ≤ 4); cepat = 0</li>
-              <li>Gerakan 70: efisien = 0; normal = 1 (65 ≤ 70 ≤ 75); boros = 0</li>
-              <li>Jeda 20: sedikit = (25 − 20)/(25 − 10) = 0,333; sedang = (20 − 10)/(25 − 10) = 0,667; banyak = 0</li>
+              <li>TPS 4: lambat = (5 − 4)/(5 − 3) = <b>0,5</b> · sedang = (4 − 3)/(5 − 3) = <b>0,5</b> · cepat = 0</li>
+              <li>Gerakan 58: efisien = 0 · normal = <b>1</b> (56 ≤ 58 ≤ 59) · boros = 0</li>
+              <li>Jeda 15%: sedikit = (20 − 15)/(20 − 10) = <b>0,5</b> · sedang = (15 − 10)/(20 − 10) = <b>0,5</b> · banyak = 0</li>
             </ul>
           </div>
           <div>
-            <h3>Inferensi (rule aktif)</h3>
+            <h3>Inferensi (MIN — 4 rule aktif)</h3>
             <ul>
-              <li>R14: sedang ∧ normal ∧ sedang → menengah, α = min(1; 1; 0,667) = 0,667</li>
-              <li>R15: sedang ∧ normal ∧ sedikit → menengah, α = min(1; 1; 0,333) = 0,333</li>
+              <li>R5: lambat · normal · sedang → pemula, α = min(0,5; 1; 0,5) = 0,5</li>
+              <li>R6: lambat · normal · sedikit → menengah, α = min(0,5; 1; 0,5) = 0,5</li>
+              <li>R14: sedang · normal · sedang → menengah, α = min(0,5; 1; 0,5) = 0,5</li>
+              <li>R15: sedang · normal · sedikit → menengah, α = min(0,5; 1; 0,5) = 0,5</li>
             </ul>
           </div>
           <div>
-            <h3>Komposisi</h3>
-            <p>α_menengah = max(0,667; 0,333) = 0,667; α_pemula = 0; α_mahir = 0</p>
+            <h3>Komposisi (MAX)</h3>
+            <p>α pemula = 0,5 · α menengah = max(0,5; 0,5; 0,5) = 0,5 · α mahir = 0</p>
           </div>
           <div>
-            <h3>Agregasi</h3>
-            <p>Himpunan menengah [25, 45, 55, 75] dipotong pada 0,667. Titik potong sisi naik: z = 25 + 0,667 × 20 = 38,33.
-              Sisi turun: z = 75 − 0,667 × 20 = 61,67.</p>
+            <h3>Agregasi (MAX)</h3>
+            <p>Himpunan pemula [0, 0, 25, 45] dan menengah [25, 45, 55, 75] dipotong pada 0,5, lalu digabung (MAX).</p>
           </div>
           <div>
             <h3>Defuzzifikasi</h3>
-            <p>Bentuk agregasi simetris terhadap z = 50, sehingga centroid = 50. Versi diskrit (langkah 0,5) di program:
-              z* = 2444,167 / 48,883 = 50,00.</p>
+            <p>Centroid diskrit (langkah 0,5): z* = Σ(z · μ) / Σμ = 2454,125 / 70,250 = <b>34,93</b></p>
           </div>
           <div class="contoh-hasil">
             <h3>Hasil</h3>
-            <p>Skor 50 → μ_menengah(50) = 1 → kategori <b>Menengah</b>.</p>
+            <p>μ pemula(34,93) = 0,503 · μ menengah(34,93) = 0,497 → <b>Pemula</b> (sangat dekat ke batas menengah).</p>
           </div>
         </div>
-        <a class="btn utama" href="perhitungan.html?tps=3.5&amp;gerakan=70&amp;jeda=20&amp;waktu=20&amp;sumber=contoh">Buka di halaman perhitungan</a>
+        <p class="catatan">
+          Kasus ini menunjukkan 4 rule aktif sekaligus dengan hasil tepat di perbatasan pemula dan menengah—contoh nyata kelebihan logika fuzzy dibanding logika tegas.
+        </p>
+        <a class="btn utama" href="perhitungan.html?tps=4&amp;gerakan=58&amp;jeda=15&amp;waktu=14.5&amp;sumber=contoh">Buka di simulasi</a>
       </section>
 
-      <!-- 9. KODE -->
+      <!-- 11. KODE -->
       <section id="kode" class="kartu bagian">
-        <p class="eyebrow">Bagian 9</p>
+        <p class="eyebrow">Bagian 11</p>
         <h2>Letak Logika Fuzzy di Kode</h2>
         <p><b>Seluruh perhitungan fuzzy ditulis sendiri tanpa library fuzzy.</b> Modul <code>src/fuzzy/</code> tidak menyentuh
           tampilan (DOM), sehingga bisa diuji terpisah dengan Vitest.</p>
@@ -276,9 +297,9 @@
         </details>
       </section>
 
-      <!-- 10. KETENTUAN -->
+      <!-- 12. KETENTUAN -->
       <section id="ketentuan" class="kartu bagian">
-        <p class="eyebrow">Bagian 10</p>
+        <p class="eyebrow">Bagian 12</p>
         <h2>Pemenuhan Ketentuan Tugas</h2>
         <div class="tabel-wrap"><table>
           <thead><tr><th>Ketentuan UAS</th><th>Pemenuhan di CubingCoach</th></tr></thead>
@@ -294,16 +315,16 @@
         </table></div>
       </section>
 
-      <!-- 11. REFERENSI -->
+      <!-- 13. REFERENSI -->
       <section id="referensi" class="kartu bagian">
-        <p class="eyebrow">Bagian 11</p>
+        <p class="eyebrow">Bagian 13</p>
         <h2>Referensi &amp; Sumber Kepakaran</h2>
         <div id="daftar-referensi"></div>
       </section>
 
-      <!-- 12. TIM -->
+      <!-- 14. TIM -->
       <section id="tim" class="kartu bagian">
-        <p class="eyebrow">Bagian 12</p>
+        <p class="eyebrow">Bagian 14</p>
         <h2>Tim Pengembang</h2>
         <div id="daftar-tim" class="grid-tim"></div>
       </section>
