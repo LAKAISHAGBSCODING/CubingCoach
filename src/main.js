@@ -68,11 +68,15 @@ function bacaForm() {
   return { waktu: Number(ambil("waktu")), gerakan: Number(ambil("gerakan")), jeda: Number(ambil("jeda")), mentah: ambil };
 }
 
-// Validasi: waktu > 0, gerakan > 0, jeda 0–100. Mengembalikan daftar galat per field.
+function gerakanValid(gerakan) {
+  return Number.isSafeInteger(gerakan) && gerakan > 0;
+}
+
+// Validasi: waktu > 0, gerakan bulat positif, jeda 0–100.
 function validasi({ waktu, gerakan, jeda, mentah }) {
   const galat = {};
   if (mentah("waktu") === "" || !Number.isFinite(waktu) || waktu <= 0) galat.waktu = "Waktu harus lebih dari 0.";
-  if (mentah("gerakan") === "" || !Number.isFinite(gerakan) || gerakan <= 0) galat.gerakan = "Jumlah gerakan harus lebih dari 0.";
+  if (!gerakanValid(gerakan)) galat.gerakan = "Jumlah gerakan harus bilangan bulat positif.";
   if (mentah("jeda") === "" || !Number.isFinite(jeda) || jeda < 0 || jeda > 100) galat.jeda = "Rasio jeda harus 0–100.";
   return galat;
 }
@@ -87,7 +91,7 @@ function tampilkanGalat(galat) {
 // TPS otomatis saat user mengetik
 form.addEventListener("input", () => {
   const d = bacaForm();
-  const ok = d.waktu > 0 && d.gerakan > 0;
+  const ok = d.waktu > 0 && gerakanValid(d.gerakan);
   $("#tps-otomatis").textContent = ok ? (d.gerakan / d.waktu).toFixed(2) : "–";
 });
 

@@ -8,7 +8,7 @@ import { ambilRiwayat, ambilInputTerakhir } from "./storage/history.js";
 import { r, esc } from "./ui/format.js";
 
 const $ = (sel) => document.querySelector(sel);
-const CONTOH ={ tps: 3.5, gerakan: 70, jeda: 20, waktu: 20, sumber: "contoh" };
+const CONTOH = { tps: 4, gerakan: 58, jeda: 15, waktu: 14.5, sumber: "contoh" };
 
 const elSim = {
   input: $("#sim-input"),
@@ -63,12 +63,15 @@ function bacaDataTerakhir() {
   if (q.has("tps") && nilai.every(Number.isFinite)) {
     const sumber = q.get("sumber") || "beranda";
     const waktu = q.has("waktu") ? Number(q.get("waktu")) : undefined;
-    const info = sumber === "contoh" ? "Kasus contoh perhitungan manual (TPS 3.5, gerakan 70, jeda 20%)." : `Penilaian yang dibuka dari Beranda (sumber: ${sumber}).`;
+    const info =
+      sumber === "contoh"
+        ? `Kasus contoh perhitungan manual (TPS ${r(nilai[0], 2)}, gerakan ${r(nilai[1], 0)}, jeda ${r(nilai[2], 1)}%).`
+        : `Penilaian yang dibuka dari Beranda (sumber: ${sumber}).`;
     return { data: { tps: nilai[0], gerakan: nilai[1], jeda: nilai[2], waktu, sumber }, info };
   }
   const t = ambilInputTerakhir();
   if (t) return { data: t, info: `Penilaian terakhir (sumber: ${t.sumber ?? "–"}).` };
-  return { data: CONTOH, info: "Belum ada solve yang dinilai. Menampilkan contoh: TPS 3.5, gerakan 70, jeda 20%." };
+  return { data: CONTOH, info: "Belum ada solve yang dinilai. Menampilkan contoh: TPS 4, gerakan 58, jeda 15%." };
 }
 
 // ---------- Sumber: Dari riwayat ----------

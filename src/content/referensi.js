@@ -54,9 +54,19 @@ export const REFERENSI = [
     item: [
       {
         teksBebas:
-          'Wawancara dengan [Nama pakar], [pengalaman, mis. "cuber WCA sejak 20xx, rata-rata 3x3 xx detik"], [tanggal].',
-        todo: true,
-        catatan: "TODO: lengkapi. Digunakan untuk menentukan batas himpunan dan memvalidasi basis aturan.",
+          "M. Faris Adrian (cuber 4 tahun, rata-rata 3x3 6–7 detik, beberapa kali juara kompetisi rubik online). Wawancara tertulis melalui WhatsApp, 13 November 2026.",
+      },
+      {
+        teksBebas:
+          "Ida Putu Sucita Danuartha (cuber 8 tahun, rata-rata 3x3 9–10 detik, organizer 1 kompetisi WCA, Runner Up Megaminx Indonesian Championship 2022). Wawancara tertulis melalui WhatsApp, 13 November 2026.",
+      },
+      {
+        teksBebas:
+          "Kenneth Immanuel Nursalim (cuber 6 tahun, rata-rata 3x3 7–8 detik, panitia 30 kompetisi WCA, Sekretaris Nusantara Speedcubing Association). Wawancara tertulis melalui WhatsApp, 16 November 2026.",
+      },
+      {
+        teksBebas:
+          "William Arthur Wiranda (cuber 3 tahun, rata-rata 3x3 sub-7 detik, 20+ medali WCA, Juara 3 Nasional 3x3 Indonesian Championship 2025 & 2026). Wawancara tertulis melalui WhatsApp, 20 November 2026.",
       },
     ],
   },

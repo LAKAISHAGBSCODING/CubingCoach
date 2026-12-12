@@ -1,7 +1,7 @@
 # CubingCoach
 
 Aplikasi web untuk menilai performa satu kali solve rubik 3x3 dengan **logika fuzzy metode Mamdani**.
-Dibuat untuk Tugas UAS mata kuliah Kecerdasan Buatan.
+Dibuat untuk Tugas UAS mata kuliah Sistem Pakar.
 
 Data solve diambil otomatis dari **smart cube** (QiYi, GAN, GoCube, Giiker) lewat Bluetooth, atau dimasukkan
 secara manual. Hasilnya berupa skor 0–100, kategori (pemula / menengah / mahir), dan rekomendasi latihan.
@@ -101,7 +101,7 @@ jeda    = Σ selisih antar-putaran > 500 ms ÷ total waktu × 100   persen
 
 | Tahap | Keterangan |
 |---|---|
-| **Input** | TPS (0–10), jumlah gerakan (20–150), rasio jeda (0–100%) |
+| **Input** | TPS (0–12), jumlah gerakan (30–150), rasio jeda (0–100%) |
 | **1. Fuzzifikasi** | Fungsi keanggotaan trapesium, 3 himpunan per variabel |
 | **2. Inferensi** | 27 rule, operator DAN = MIN: `α = min(μ_TPS, μ_Gerakan, μ_Jeda)` |
 | **3. Komposisi** | α terbesar untuk tiap himpunan output (MAX) |
@@ -109,15 +109,9 @@ jeda    = Σ selisih antar-putaran > 500 ms ÷ total waktu × 100   persen
 | **5. Defuzzifikasi** | Centroid diskrit, langkah 0,5: `z* = Σ(z·μ(z)) / Σμ(z)` |
 | **Output** | Skor 0–100, kategori dengan μ(z*) terbesar, rekomendasi latihan |
 
-Konsekuen tiap rule disusun dengan sistem poin kualitas: tiap himpunan bernilai 0 (buruk), 1 (sedang), atau
-2 (baik). Total poin 0–2 → pemula, 3–4 → menengah, 5–6 → mahir.
+Konsekuen setiap aturan ditentukan dari poin kualitas. TPS dan gerakan memakai poin 0, 1, atau 2. Jeda berbobot dua kali lipat sehingga memakai poin 0, 2, atau 4. Total 0–3 berarti pemula, 4–6 menengah, dan 7–8 mahir.
 
-**Contoh** (dipakai juga di laporan): TPS 3,5; gerakan 70; jeda 20%.
-
-- μ TPS sedang = 1, μ gerakan normal = 1, μ jeda sedikit = 0,333, μ jeda sedang = 0,667
-- Rule aktif: R14 (α = 0,667 → menengah) dan R15 (α = 0,333 → menengah)
-- α menengah = max(0,667; 0,333) = 0,667
-- `z* = 2444,167 / 48,883 = 50,00` → kategori **menengah**
+Dua contoh manual pada halaman [Cara Kerja](metode.html#contoh-manual) menghasilkan 34,93 (pemula) untuk TPS 4, 58 gerakan, dan jeda 15%, serta 65,07 (mahir) untuk TPS 7, 54 gerakan, dan jeda 15%.
 
 ---
 
@@ -160,8 +154,8 @@ Data di browser disimpan di `localStorage` dengan key `cubingCoach.history` (mak
 npm test
 ```
 
-Tes mencakup fungsi keanggotaan, hasil `infer()` untuk beberapa kasus acuan, kesesuaian rule dengan sistem poin,
-aturan rekomendasi, perhitungan statistik solve, generator acakan, dan deteksi solved otomatis dengan kubus tiruan.
+Tes mencakup fungsi keanggotaan, hasil `infer()` untuk 10 skenario dengan skor, kategori, dan nomor aturan aktif yang diperiksa, kesesuaian rule dengan sistem poin,
+aturan rekomendasi, perhitungan statistik solve, generator acakan, dan deteksi solved otomatis dengan kubus tiruan. Dua skenario juga memeriksa hasil antara hitung manual dan batas galat < 1%.
 
 ---
 
@@ -170,14 +164,11 @@ aturan rekomendasi, perhitungan statistik solve, generator acakan, dan deteksi s
 Semua angka ada di [`src/fuzzy/config.js`](src/fuzzy/config.js). Setelah diubah, grafik, tabel, dan hasil di
 ketiga halaman ikut berubah otomatis. Yang perlu diperbarui manual:
 
-- **Contoh perhitungan manual** di `metode.html` (Bagian 8) dan di README ini.
-- **Nilai harapan tes** di `tests/mamdani.test.js`.
+- **Contoh perhitungan manual** di halaman Cara Kerja dan di README ini.
+- **Nilai acuan pengujian** di `src/content/kasusUji.js` dan hasil antara manual di `tests/mamdani.test.js`.
 - Tes *"konsekuen tiap rule sesuai sistem poin"* akan gagal jika rule tidak lagi cocok dengan poin di config.
 
-> **Catatan kalibrasi.** Angka himpunan saat ini masih nilai awal, belum dari pakar. Khususnya rasio jeda:
-> menurut Boyce & Storm (2022), solver dengan rata-rata 10 detik masih menghabiskan ±33% waktunya untuk jeda,
-> sedangkan himpunan "sedikit" saat ini 0–25%. Definisi jeda juga berbeda, karena program hanya menghitung
-> jeda di atas 0,5 detik.
+> Batas input berasal dari pengolahan jawaban empat pakar. Program hanya menghitung jeda di atas 0,5 detik.
 
 ---
 
