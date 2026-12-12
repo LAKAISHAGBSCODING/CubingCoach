@@ -9,6 +9,7 @@ import {
   renderSumberKepakaran,
   renderOlahPakar,
   renderVariabel,
+  renderValidasi,
   gambarVariabel,
   renderRule,
   renderRekomendasi,
@@ -36,6 +37,7 @@ renderTimeline($("#timeline-contoh"), $("#rumus-statistik"));
 renderSumberKepakaran($("#sumber-kepakaran"));
 renderOlahPakar($("#cara-olah-pakar"));
 renderVariabel($("#daftar-variabel"));
+renderValidasi($("#hasil-validasi"));
 renderRule($("#tabel-poin"), $("#matriks-rule"));
 renderRekomendasi($("#tabel-rekomendasi"));
 renderReferensi($("#daftar-referensi"));

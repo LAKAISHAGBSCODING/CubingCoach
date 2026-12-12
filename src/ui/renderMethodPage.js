@@ -1,3 +1,5 @@
+import { KASUS_UJI } from "../content/kasusUji.js";
+import { infer } from "../fuzzy/mamdani.js";
 // Render bagian statis halaman Cara Kerja. Semua angka dibaca dari config.js,
 // jadi jika config diubah, tabel dan grafik di sini ikut berubah.
 import {
@@ -40,8 +42,9 @@ function bentuk([a, b, c, d]) {
 // ---------- Bagian 2: contoh batas tegas vs fuzzy ----------
 export function renderDemoCrisp(wadah) {
   const v = VARIABEL_INPUT.tps;
-  // Batas tegas diambil dari titik awal himpunan "cepat" (a), agar ikut config
-  const batas = v.himpunan.cepat.param[0];
+  // Titik silang himpunan sedang dan cepat.
+  const [a, b] = v.himpunan.cepat.param;
+  const batas = (a + b) / 2;
   const nilai = [batas - 0.1, batas + 0.1];
   const baris = nilai
     .map((x) => {
@@ -337,4 +340,25 @@ export function renderTim(wadah) {
       <span class="catatan">${esc(a.peran)}</span>
     </div>`,
   ).join("");
+}
+
+export function renderValidasi(wadah) {
+  const angka = new Intl.NumberFormat("id-ID", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  const persen = new Intl.NumberFormat("id-ID", { style: "percent", maximumFractionDigits: 3 });
+  const baris = KASUS_UJI.map(({ nama, tps, gerakan, jeda, skor, manual }, i) => {
+    const hasil = infer({ tps, gerakan, jeda });
+    const aktif = hasil.rules.filter(({ alpha }) => alpha > 0).length;
+    const galat = Math.abs(hasil.skor - skor) / skor;
+    const judul = manual ? `Kasus ${manual} · ${nama}` : nama;
+    return `<tr><th scope="row">${i + 1}. ${esc(judul)}</th>
+      <td>${r(tps).replace(".", ",")} / ${gerakan} / ${jeda}%</td>
+      <td>${angka.format(skor)}</td><td>${angka.format(hasil.skor)}</td>
+      <td>${esc(hasil.kategori)}</td><td>${aktif}</td><td>${manual ? persen.format(galat) : "–"}</td></tr>`;
+  }).join("");
+  wadah.innerHTML = `<div class="tabel-wrap"><table class="kecil">
+    <thead><tr><th scope="col">Skenario</th><th scope="col">TPS / Gerakan / Jeda</th>
+      <th scope="col">Skor acuan</th><th scope="col">Skor program</th><th scope="col">Kategori</th>
+      <th scope="col">Aturan aktif</th><th scope="col">Galat manual</th></tr></thead>
+    <tbody>${baris}</tbody>
+  </table></div>`;
 }

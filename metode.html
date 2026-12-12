@@ -101,7 +101,7 @@
       <h2>Mengapa Logika Fuzzy</h2>
       <p>
         Penilaian seperti "cepat", "efisien", atau "sering berhenti" tidak punya batas yang tegas. Dua solver dengan TPS
-        3,9 dan 4,1 praktis sama cepatnya, tetapi logika biasa (crisp) dengan satu garis batas akan memasukkan mereka ke
+        6,9 dan 7,1 praktis sama cepatnya, tetapi logika biasa (crisp) dengan satu garis batas akan memasukkan mereka ke
         dua kategori yang berbeda, seolah-olah selisih 0,2 putaran per detik adalah perbedaan besar.
       </p>
       <div id="demo-crisp" class="demo-crisp"></div>
@@ -251,6 +251,7 @@
     <section id="contoh-manual" class="kartu bagian">
       <p class="eyebrow">Bagian 10</p>
       <h2>Contoh Perhitungan Manual</h2>
+      <h3>Kasus A · Peralihan Pemula dan Menengah</h3>
       <p>Kasus: <b>TPS = 4; Gerakan = 58; Jeda = 15%</b> (menggunakan himpunan dan 27 aturan hasil wawancara pakar).</p>
       <div class="contoh-langkah">
         <div>
@@ -278,10 +279,12 @@
         <div>
           <h3>Agregasi (MAX)</h3>
           <p>Himpunan pemula [0, 0, 25, 45] dan menengah [25, 45, 55, 75] dipotong pada 0,5, lalu digabung (MAX).</p>
+          <p>Kurva gabungan bernilai 0,5 pada 0–65, turun dengan (75 − z) / 20 untuk 65 &lt; z &lt; 75, dan bernilai 0 mulai z = 75.</p>
         </div>
         <div>
           <h3>Defuzzifikasi</h3>
-          <p>Centroid diskrit (langkah 0,5): z* = Σ(z · μ) / Σμ = 2454,125 / 70,250 = <b>34,93</b></p>
+          <p>Pada sampel z = 0, 0,5, …, 100, jumlah μ = 65,500 + 4,750 = 70,250. Jumlah z·μ = 2128,750 + 325,375 = 2454,125.</p>
+          <p>Centroid z* = 2454,125 / 70,250 = <b>34,93</b>.</p>
         </div>
         <div class="contoh-hasil">
           <h3>Hasil</h3>
@@ -294,6 +297,46 @@
       </p>
       <a class="btn utama"
         href="perhitungan.html?tps=4&amp;gerakan=58&amp;jeda=15&amp;waktu=14.5&amp;sumber=contoh">Buka di simulasi</a>
+
+      <h3>Kasus B · Peralihan ketiga input</h3>
+      <p><b>TPS 7, 54 gerakan, rasio jeda 15%.</b></p>
+      <div class="contoh-langkah">
+        <div>
+          <h4>Fuzzifikasi</h4>
+          <ul>
+            <li>TPS 7: lambat = 0, sedang = (8 − 7)/(8 − 6) = 0,5, cepat = (7 − 6)/(8 − 6) = 0,5.</li>
+            <li>54 gerakan: efisien = (56 − 54)/(56 − 52) = 0,5, normal = (54 − 52)/(56 − 52) = 0,5, boros = 0.</li>
+            <li>Jeda 15%: sedikit = (20 − 15)/(20 − 10) = 0,5, sedang = (15 − 10)/(20 − 10) = 0,5, banyak = 0.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Inferensi (MIN)</h4>
+          <p>Kedua himpunan pada setiap input punya μ = 0,5. Delapan kombinasi aktif dengan α = min(0,5 | 0,5 | 0,5) = 0,5.</p>
+          <ul>
+            <li>R14, R15, R17, R23 dan R26 menghasilkan Menengah.</li>
+            <li>R18, R24 dan R27 menghasilkan Mahir.</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Komposisi dan agregasi (MAX)</h4>
+          <p>α pemula = 0, α menengah = 0,5, dan α mahir = 0,5. Potong kurva Menengah dan Mahir pada tinggi 0,5, lalu gabungkan dengan MAX.</p>
+          <p>Kurva gabungan bernilai 0 sampai z = 25, naik dengan (z − 25) / 20 untuk 25 &lt; z &lt; 35, dan bernilai 0,5 pada 35–100.</p>
+        </div>
+        <div>
+          <h4>Defuzzifikasi</h4>
+          <p>Pada sampel z = 0, 0,5, …, 100, jumlah μ = 4,750 + 65,500 = 70,250. Jumlah z·μ = 149,625 + 4421,250 = 4570,875.</p>
+          <p>Centroid z* = 4570,875 / 70,250 = <b>65,07</b>.</p>
+        </div>
+        <div class="contoh-hasil">
+          <h4>Hasil</h4>
+          <p>μ pemula = 0, μ menengah ≈ 0,497, dan μ mahir ≈ 0,503. Kategori akhirnya <b>Mahir</b>, dekat batas Menengah.</p>
+        </div>
+      </div>
+      <a class="btn utama" href="perhitungan.html?tps=7&amp;gerakan=54&amp;jeda=15&amp;sumber=contoh">Buka kasus B di simulasi</a>
+
+      <h3 id="pengujian">Hasil pengujian Mamdani</h3>
+      <p>Sepuluh skenario mencakup kondisi ekstrem, normal, dan peralihan. Kolom galat membandingkan skor program dengan skor manual dibulatkan dua desimal pada kasus A dan B. Batas galat keduanya &lt; 1%.</p>
+      <div id="hasil-validasi"></div>
     </section>
 
     <!-- 11. KODE -->
