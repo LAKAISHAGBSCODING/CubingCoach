@@ -99,12 +99,12 @@ export function renderSumberKepakaran(wadah) {
   wadah.innerHTML = `
     <p>${esc(METODE_WAWANCARA)}</p>
     <h3>Profil 4 pakar</h3>
-    <div class="tabel-wrap"><table class="kecil">
+    <div class="tabel-wrap tabel-pakar"><table class="kecil">
       <thead><tr><th>Pakar &amp; Wawancara</th><th>Pengalaman</th><th>Pencapaian</th></tr></thead>
       <tbody class="bungkus-semua">${barisProfil}</tbody>
     </table></div>
     <h3>Rekap jawaban pakar</h3>
-    <div class="tabel-wrap"><table class="kecil">
+    <div class="tabel-wrap tabel-rekap"><table class="kecil">
       <thead><tr><th>Pertanyaan</th><th>Faris</th><th>William</th><th>Kenneth</th><th>Ida Putu</th></tr></thead>
       <tbody class="bungkus-semua">${barisRekap}</tbody>
     </table></div>`;
@@ -127,13 +127,13 @@ export function renderOlahPakar(wadah) {
           <td class="num">${esc(b.kenneth)}</td>
           <td class="num">${esc(b.ida)}</td>
           <td class="num">${esc(b.rata)}</td>
-          <td class="num"><b>${esc(b.dipakai)}</b></td>
+          <td class="num kolom-dipakai"><b>${esc(b.dipakai)}</b></td>
         </tr>`,
       )
       .join("");
-    return `<h3>${esc(t.variabel)}</h3>
-      <div class="tabel-wrap"><table class="kecil">
-        <thead><tr><th>Batas</th><th class="num">Faris</th><th class="num">William</th><th class="num">Kenneth</th><th class="num">Ida Putu</th><th class="num">Rata-rata</th><th class="num">Dipakai</th></tr></thead>
+      return `<h3>${esc(t.variabel)}</h3>
+      <div class="tabel-wrap tabel-batas"><table class="kecil">
+        <thead><tr><th>Batas</th><th class="num">Faris</th><th class="num">William</th><th class="num">Kenneth</th><th class="num">Ida Putu</th><th class="num kolom-rata">Rata-rata</th><th class="num kolom-dipakai">Dipakai</th></tr></thead>
         <tbody>${baris}</tbody>
       </table></div>
       <p class="catatan">${esc(t.catatan)}</p>`;

@@ -530,6 +530,12 @@ body {
 th { background: var(--surface-2); }
 th, td { padding: 7px 9px; }
 td.num, th.num { font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace; }
+.tabel-pakar, .tabel-rekap, .tabel-batas { margin: 10px 0 16px; }
+.tabel-pakar th, .tabel-rekap th, .tabel-batas th { border-bottom: 2px solid var(--border); }
+.tabel-batas .kolom-rata { background: var(--surface-2); color: var(--fg); }
+.tabel-batas .kolom-dipakai { background: var(--aktif); color: var(--accent); }
+.tabel-batas td.kolom-dipakai { font-weight: 700; }
+.tabel-rekap td:not(:first-child), .tabel-rekap th:not(:first-child) { text-align: center; }
 .kategori, .badge, .sel-kat { border-radius: 3px; }
 .kondisi-kubus, .panduan { border-radius: 3px; }
 
