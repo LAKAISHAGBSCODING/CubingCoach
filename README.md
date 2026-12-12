@@ -19,7 +19,6 @@ Seluruh perhitungan fuzzy ditulis sendiri tanpa library fuzzy.
 - [Pengujian](#pengujian)
 - [Mengubah parameter fuzzy](#mengubah-parameter-fuzzy)
 - [Pemecahan masalah](#pemecahan-masalah)
-- [Yang masih harus dilengkapi](#yang-masih-harus-dilengkapi)
 
 ---
 
@@ -180,11 +179,3 @@ ketiga halaman ikut berubah otomatis. Yang perlu diperbarui manual:
 | Vitest gagal: `Cannot read properties of undefined (reading 'config')` | Di Windows, jalankan dari path berhuruf drive kapital: `cd C:\laragon\www\cubingcoach` (bukan `c:\`). |
 | Tombol **Hubungkan kubus** nonaktif | Browser tidak mendukung Web Bluetooth, atau halaman tidak dibuka lewat `localhost`/HTTPS. |
 | Timer tidak berhenti sendiri | Lihat pesan status setelah terhubung. Jika diminta, tekan **Kubus sudah solved** sebelum mulai solve. |
-
----
-
-## Yang masih harus dilengkapi
-
-- [ ] [`src/content/tim.js`](src/content/tim.js): nama, NIM, dan peran keempat anggota.
-- [ ] [`src/content/referensi.js`](src/content/referensi.js): item bertanda `todo: true`
-      (data jurnal Mamdani sejenis dan data wawancara pakar).

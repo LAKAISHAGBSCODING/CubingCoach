@@ -1,6 +1,5 @@
 // Daftar referensi halaman Cara Kerja (format APA).
-// Field: penulis, tahun, judul, terbitan (dicetak miring), detail, url, catatan, todo.
-// Item dengan todo: true masih placeholder — WAJIB dilengkapi kelompok, jangan dikarang.
+// Field: penulis, tahun, judul, terbitan (dicetak miring), detail, url, catatan.
 export const REFERENSI = [
   {
     grup: "A. Dasar metode",
@@ -39,13 +38,12 @@ export const REFERENSI = [
     grup: "C. Penerapan Mamdani sejenis",
     item: [
       {
-        penulis: "[Penulis]",
-        tahun: "[tahun]",
+        penulis: "Kurnia, C., Gustiandi, G., & Seliwati.",
+        tahun: "2015",
         judul: "Sistem Penunjang Keputusan dengan Metode Fuzzy Logic Mamdani dalam Penilaian Kinerja Pegawai",
-        terbitan: "[nama jurnal]",
-        url: "https://zenodo.org/record/5777248",
-        todo: true,
-        catatan: "TODO: lengkapi penulis, tahun, dan nama jurnal dari PDF-nya.",
+        terbitan: "Jurnal Rekayasa Teknologi Nusa Putra, 1",
+        detail: "(2), 29–38",
+        url: "https://rekayasa.nusaputra.ac.id/index.php/rekayasa/article/download/157/158/",
       },
     ],
   },
