@@ -548,9 +548,25 @@ td.num, th.num { font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, m
 .tahap-detail article, .var-card, .tim-card, .alur-tahap li, .alur-io .kotak, .fuzz-card { border-radius: 4px; background: transparent; }
 .tahap-detail article { border-width: 1px 0 0; padding: 14px 0; }
 .alur-io .kotak.utama { background: var(--aktif); }
+.alur-io .panah { width: 24px; background: var(--border); }
+.alur-io .panah::after { display: none; }
 .contoh-hasil, .kotak-info { border-radius: 3px; }
 .peta-langkah a, .segmen { border-radius: 4px; }
 .segmen button, .segmen button[aria-selected="true"] { border-radius: 3px; box-shadow: none; }
+
+/* Technical sections use rules and spacing instead of repeated cards. */
+.wadah-baca .bagian > h2 { padding-bottom: 10px; border-bottom: 1px solid var(--border); }
+.wadah-baca .bagian > p:not(.catatan) { color: var(--fg); }
+.wadah-baca .bagian > h3 { margin-top: 24px; }
+.wadah-baca .bagian > .catatan { margin-top: 10px; }
+.wadah-baca #kutipan-pakar .kotak-info {
+  border: 0;
+  border-left: 3px solid var(--accent);
+  border-radius: 0;
+  background: transparent;
+  padding: 4px 0 4px 14px;
+}
+.wadah-baca #kutipan-pakar ul { margin-bottom: 0; }
 
 @media (max-width: 760px) {
   #smartcube { display: flex; flex-direction: column; gap: 12px; }
