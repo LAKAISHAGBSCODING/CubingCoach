@@ -143,9 +143,7 @@ code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; font-siz
 .gerak-teks { position: relative; font-size: 1.9rem; font-weight: 800; font-family: ui-monospace, Consolas, monospace; z-index: 1; }
 .panah-putar { position: absolute; inset: 6px; width: calc(100% - 12px); height: calc(100% - 12px); opacity: 0.35; }
 /* Panah berputar sesuai arah gerakan: searah / berlawanan jarum jam / dua kali */
-.gerak-besar[data-arah="cw"] .panah-putar { animation: putar-cw 1.6s linear infinite; transform: scaleX(-1); }
-.gerak-besar[data-arah="ccw"] .panah-putar { animation: putar-ccw 1.6s linear infinite; }
-.gerak-besar[data-arah="dua"] .panah-putar { animation: putar-cw 0.8s linear infinite; transform: scaleX(-1); }
+.gerak-besar[data-arah="cw"] .panah-putar, .gerak-besar[data-arah="dua"] .panah-putar { transform: scaleX(-1); }
 .gerak-besar[data-mode="selesai"] .panah-putar { display: none; }
 @keyframes putar-cw { from { rotate: 0deg; } to { rotate: 360deg; } }
 @keyframes putar-ccw { from { rotate: 0deg; } to { rotate: -360deg; } }
@@ -522,7 +520,7 @@ body {
 .ringkas div { background: transparent; border-radius: 0; padding: 10px 12px 8px 0; border-right: 1px solid var(--border); }
 .ringkas div:last-child { border-right: 0; }
 .ringkas dd, .sel-waktu, .skor-angka, .sel-statistik dd { font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
-.ringkas.live dd { font-size: clamp(1.7rem, 4vw, 2.6rem); letter-spacing: -.08em; }
+.ringkas.live dd { font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -.08em; }
 .state { border-radius: 3px; background: var(--surface-2); }
 .player twisty-player { filter: saturate(.88); }
 
@@ -569,7 +567,7 @@ td.num, th.num { font-family: "JetBrains Mono", "IBM Plex Mono", ui-monospace, m
   .kartu, .wadah-baca .kartu { padding: 16px 0; }
   #smartcube { padding: 14px; }
   .nav-utama { width: 100%; justify-content: space-between; gap: 8px; }
-  .ringkas.live dd { font-size: 1.35rem; }
+  .ringkas.live dd { font-size: clamp(1.65rem, 9vw, 2.35rem); }
   .stat-hero { grid-template-columns: repeat(2, 1fr); }
   .stat-hero div:nth-child(2) { border-right: 0; }
 }
