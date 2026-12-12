@@ -110,7 +110,7 @@ jeda    = Σ selisih antar-putaran > 500 ms ÷ total waktu × 100   persen
 
 Konsekuen setiap aturan ditentukan dari poin kualitas. TPS dan gerakan memakai poin 0, 1, atau 2. Jeda berbobot dua kali lipat sehingga memakai poin 0, 2, atau 4. Total 0–3 berarti pemula, 4–6 menengah, dan 7–8 mahir.
 
-Dua contoh manual pada halaman [Cara Kerja](metode.html#contoh-manual) menghasilkan 34,93 (pemula) untuk TPS 4, 58 gerakan, dan jeda 15%, serta 65,07 (mahir) untuk TPS 7, 54 gerakan, dan jeda 15%.
+Dua contoh manual pada halaman [Cara Kerja](metode.html#contoh-manual) menghasilkan 34,93 (pemula) untuk TPS 7, 61 gerakan, dan jeda 38%, serta 65,07 (mahir) untuk TPS 7, 54 gerakan, dan jeda 15%.
 
 ---
 

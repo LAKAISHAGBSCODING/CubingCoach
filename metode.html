@@ -242,29 +242,27 @@
     <section id="contoh-manual" class="kartu bagian">
       <h2>Contoh Perhitungan Manual</h2>
       <h3>Kasus A · Peralihan Pemula dan Menengah</h3>
-      <p>Kasus: <b>TPS = 4; Gerakan = 58; Jeda = 15%</b> (menggunakan himpunan dan 27 aturan hasil wawancara pakar).</p>
+      <p><b>TPS 7, 61 gerakan, rasio jeda 38%.</b></p>
       <div class="contoh-langkah">
         <div>
           <h3>Fuzzifikasi</h3>
           <ul>
-            <li>TPS 4: lambat = (5 − 4)/(5 − 3) = <b>0,5</b> · sedang = (4 − 3)/(5 − 3) = <b>0,5</b> · cepat = 0</li>
-            <li>Gerakan 58: efisien = 0 · normal = <b>1</b> (56 ≤ 58 ≤ 59) · boros = 0</li>
-            <li>Jeda 15%: sedikit = (20 − 15)/(20 − 10) = <b>0,5</b> · sedang = (15 − 10)/(20 − 10) = <b>0,5</b> ·
-              banyak = 0</li>
+            <li>TPS 7: lambat = 0, sedang = (8 − 7)/(8 − 6) = 0,5, cepat = (7 − 6)/(8 − 6) = 0,5.</li>
+            <li>61 gerakan: efisien = 0, normal = (63 − 61)/(63 − 59) = 0,5, boros = (61 − 59)/(63 − 59) = 0,5.</li>
+            <li>Jeda 38%: sedikit = 0, sedang = (43 − 38)/(43 − 33) = 0,5, banyak = (38 − 33)/(43 − 33) = 0,5.</li>
           </ul>
         </div>
         <div>
-          <h3>Inferensi (MIN — 4 rule aktif)</h3>
+          <h3>Inferensi (MIN)</h3>
+          <p>Setiap masukan mengaktifkan dua himpunan. Delapan aturan aktif dengan α = min(0,5; 0,5; 0,5) = 0,5.</p>
           <ul>
-            <li>R5: lambat · normal · sedang → pemula, α = min(0,5; 1; 0,5) = 0,5</li>
-            <li>R6: lambat · normal · sedikit → menengah, α = min(0,5; 1; 0,5) = 0,5</li>
-            <li>R14: sedang · normal · sedang → menengah, α = min(0,5; 1; 0,5) = 0,5</li>
-            <li>R15: sedang · normal · sedikit → menengah, α = min(0,5; 1; 0,5) = 0,5</li>
+            <li>R10, R11, R13, R19, dan R22 menghasilkan Pemula.</li>
+            <li>R14, R20, dan R23 menghasilkan Menengah.</li>
           </ul>
         </div>
         <div>
           <h3>Komposisi (MAX)</h3>
-          <p>α pemula = 0,5 · α menengah = max(0,5; 0,5; 0,5) = 0,5 · α mahir = 0</p>
+          <p>α pemula = 0,5 · α menengah = 0,5 · α mahir = 0</p>
         </div>
         <div>
           <h3>Agregasi (MAX)</h3>
@@ -281,12 +279,7 @@
           <p>μ pemula(34,93) = 0,503 · μ menengah(34,93) = 0,497 → <b>Pemula</b> (sangat dekat ke batas menengah).</p>
         </div>
       </div>
-      <p class="catatan">
-        Kasus ini menunjukkan 4 rule aktif sekaligus dengan hasil tepat di perbatasan pemula dan menengah—contoh nyata
-        kelebihan logika fuzzy dibanding logika tegas.
-      </p>
-      <a class="btn utama"
-        href="perhitungan.html?tps=4&amp;gerakan=58&amp;jeda=15&amp;waktu=14.5&amp;sumber=contoh">Buka di simulasi</a>
+      <a class="btn utama" href="perhitungan.html?tps=7&amp;gerakan=61&amp;jeda=38&amp;sumber=contoh">Buka kasus A di simulasi</a>
 
       <h3>Kasus B · Peralihan ketiga input</h3>
       <p><b>TPS 7, 54 gerakan, rasio jeda 15%.</b></p>
@@ -301,7 +294,7 @@
         </div>
         <div>
           <h4>Inferensi (MIN)</h4>
-          <p>Kedua himpunan pada setiap input punya μ = 0,5. Delapan kombinasi aktif dengan α = min(0,5 | 0,5 | 0,5) = 0,5.</p>
+          <p>Kedua himpunan pada setiap input punya μ = 0,5. Delapan kombinasi aktif dengan α = min(0,5; 0,5; 0,5) = 0,5.</p>
           <ul>
             <li>R14, R15, R17, R23 dan R26 menghasilkan Menengah.</li>
             <li>R18, R24 dan R27 menghasilkan Mahir.</li>

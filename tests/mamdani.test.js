@@ -47,7 +47,7 @@ describe("infer() — Mamdani + centroid langkah 0.5", () => {
   });
 
   it.each([
-    [4, 58, 15, { pemula: 0.5, menengah: 0.5, mahir: 0 }, 2454.125],
+    [7, 61, 38, { pemula: 0.5, menengah: 0.5, mahir: 0 }, 2454.125],
     [7, 54, 15, { pemula: 0, menengah: 0.5, mahir: 0.5 }, 4570.875],
   ])("sesuai hasil antara perhitungan manual (%s, %s, %s)", (tps, gerakan, jeda, alphaOut, num) => {
     const h = infer({ tps, gerakan, jeda });
